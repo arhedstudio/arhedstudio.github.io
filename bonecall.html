@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bone Call by ARHED</title>
+  <meta name="description" content="Play Bone Call, a pixel-art roguelike autobattler by ARHED, a one-person game studio in Poland. Roll dice to recruit soldiers and survive 25 waves.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://arhedstudio.github.io/bonecall.html">
+  <meta property="og:title" content="Bone Call by ARHED">
+  <meta property="og:description" content="The General throws the dice. You decide who answers the call.">
+  <meta property="og:image" content="https://arhedstudio.github.io/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="icon_32.png">
+  <link rel="preload" as="font" href="jersey-10-400.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="camp.css">
+  <script defer src="camp.js"></script>
+</head>
+<body>
+  <header class="camp" id="camp">
+    <div class="valley">
+      <picture>
+        <source media="(max-width: 699px)" srcset="valley.png">
+        <img class="painting" src="camp.png" width="640" height="360" fetchpriority="high"
+             alt="Three soldiers play dice by a campfire. A giant skull towers over the camp at sunset.">
+      </picture>
+      <div class="embers" aria-hidden="true">
+        <i class="light"><img src="bonecall_firelight.png" alt=""></i>
+        <i class="fire"><img src="bonecall_campfire.png" alt=""></i>
+      </div>
+      <div class="skull" aria-hidden="true">
+        <img class="glow" src="bonecall_glow.png" alt="">
+        <i class="wisp"><img src="bonecall_wisp.png" alt=""></i>
+        <i class="blink"></i><i class="blink"></i><i class="blink"></i>
+      </div>
+    </div>
+
+    <a class="brand" href="./"><img src="badge.png" alt="ARHED"></a>
+    <h1><img src="title_logo_bonecall.png" width="219" height="102" alt="Bone Call"></h1>
+    <p class="line">The General throws the dice.<br>You decide who answers the call.</p>
+
+    <nav class="post" aria-label="Bone Call">
+      <div class="lamp" aria-hidden="true"><i><img src="lantern.png" alt=""></i></div>
+      <a class="board play" href="https://arhed8.itch.io/bone-call"><span>Play the free playtest</span></a>
+      <a class="board discord" href="https://discord.gg/JaCWNGsZYp">
+        <img src="discord_mark.png" alt=""><span>Join the Discord</span>
+      </a>
+      <a class="board game" href="#game"><span>How to play</span></a>
+      <a class="board worlds" href="#planets"><span>Planets</span></a>
+      <a class="board about" href="./"><span>Studio</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="table" id="game" aria-label="How to play">
+      <div class="room">
+        <div class="general">
+          <img src="general.png" width="192" height="192" loading="lazy" alt="The General holds a cup full of dice.">
+          <img class="lids" src="eyes.png" loading="lazy" alt="">
+        </div>
+      </div>
+      <img class="dice" src="dice.png" width="164" height="38" loading="lazy" alt="Five dice show different unit symbols.">
+      <div class="note roll">
+        <img src="cups.png" width="152" height="62" loading="lazy" alt="">
+        <h2>Roll the dice</h2>
+        <p>Shake one of <strong>10 cups</strong>. Keep the dice you want and throw the rest again. Better hands bring rarer soldiers, including legends and mechs.</p>
+      </div>
+      <div class="note squad">
+        <img src="squad.png" width="112" height="42" loading="lazy" alt="A medic, a gunner and a mech">
+        <h2>Build your squad</h2>
+        <p>Each of the <strong>147 units</strong> has its own ultimate. Promote and equip your soldiers. Upgrade your vehicle.</p>
+      </div>
+      <div class="waves">
+        <h2>Survive 25 waves</h2>
+        <p>Face 84 kinds of creatures across 4 planets. Then try Endless mode.</p>
+      </div>
+    </section>
+
+    <section class="fields" id="planets" aria-label="Planets">
+      <figure>
+        <img class="field" src="vesper.png" loading="lazy" width="640" height="262"
+             alt="The Hive Queen and her swarm cross a purple plain under a ringed planet.">
+        <figcaption><img src="vesper-orb.png" loading="lazy" alt=""><h2>Vesper</h2></figcaption>
+      </figure>
+      <figure>
+        <img class="field" src="karrak.png" loading="lazy" width="640" height="262"
+             alt="A sand worm rises behind the Dune Tyrant in a desert lit by two suns.">
+        <figcaption><img src="karrak-orb.png" loading="lazy" alt=""><h2>Karrak</h2></figcaption>
+      </figure>
+      <figure>
+        <img class="field" src="thalos.png" loading="lazy" width="640" height="262"
+             alt="The Storm Sovereign hovers above fractured ground under a spiral galaxy.">
+        <figcaption><img src="thalos-orb.png" loading="lazy" alt=""><h2>Thalos</h2></figcaption>
+      </figure>
+      <figure>
+        <img class="field" src="nivara.png" loading="lazy" width="640" height="262"
+             alt="The Winter King and a pack of ice creatures on a frozen lake.">
+        <figcaption><img src="nivara-orb.png" loading="lazy" alt=""><h2>Nivara</h2></figcaption>
+      </figure>
+    </section>
+
+    <section class="night" id="release">
+      <h2><a href="./"><img src="stone.png" width="228" height="88" loading="lazy" alt="ARHED"></a></h2>
+            <p>The free Bone Call playtest is out now. The full release is planned for the first half of 2027.</p>
+      <a class="email" href="mailto:bonecallgame@gmail.com">bonecallgame@gmail.com</a>
+      <div class="links">
+        <a class="board play" href="https://arhed8.itch.io/bone-call"><span>Play the free playtest</span></a>
+        <a class="board discord" href="https://discord.gg/JaCWNGsZYp">
+          <img src="discord_mark.png" alt=""><span>Join the Discord</span>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>© 2026 ARHED</span>
+    <a href="./">Studio</a>
+    <a href="bonecall-privacy.html">Privacy policy</a>
+  </footer>
+</body>
+</html>

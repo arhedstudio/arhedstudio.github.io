@@ -1,0 +1,411 @@
+@font-face {
+  font-family: Jersey;
+  src: url("jersey-10-400.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url("barlow-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+* { box-sizing: border-box }
+body, h1, h2, p, figure { margin: 0 }
+body {
+  background: #080e19;
+  color: #fff3d4;
+  text-align: center;
+  font: 600 clamp(18px, 1.5vw, 28px)/1.4 Barlow, sans-serif;
+  image-rendering: pixelated;
+}
+img { display: block; height: auto; image-rendering: pixelated }
+a { color: inherit; text-underline-offset: .2em }
+a:focus-visible { outline: 4px solid #fff9c1; outline-offset: 3px; z-index: 3 }
+h1, h2, .line, .board { font: 400 1em/1 Jersey, sans-serif }
+h2 { font-size: clamp(36px, 3.5vw, 72px) }
+
+/* One em in the camp and on the post represents one pixel of menu art. */
+.camp {
+  position: relative;
+  z-index: 2;
+  min-height: max(100vh, 51vw);
+  min-height: max(100svh, 51vw);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-size: max(1.8px, min(max(100vh, 51vw) / 360, 100vw / 410));
+  font-size: max(1.8px, min(max(100svh, 51vw) / 360, 100vw / 410));
+  padding: 10em 0 1em;
+  text-shadow: 0 1em #140f0b;
+}
+.valley {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  aspect-ratio: 640 / 360;
+  z-index: -1;
+  pointer-events: none;
+}
+.valley::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: max(100vh, 700px);
+  background: #111f2a url("sky.png") right bottom / 100% auto no-repeat;
+}
+.painting { width: 100% }
+.brand {
+  position: absolute;
+  top: clamp(14px, 2.8vw, 48px);
+  left: 3.5vw;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+}
+.brand img { width: clamp(112px, 11vw, 214px) }
+h1 img { width: 219em }
+.line {
+  font-size: 16em;
+  line-height: 1;
+  margin-top: .4375em;
+  text-shadow: 0 .067em #0d0e13, .06em .1em #0d0e13, -.05em 0 #0d0e13, .05em 0 #0d0e13;
+}
+
+/* The two groups keep their original coordinates, including in the portrait cut. */
+.embers, .skull {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 640 / 360;
+  left: 0;
+  bottom: 0;
+}
+.skull { inset: 0 0 auto auto }
+.valley i, .glow { position: absolute; overflow: hidden }
+.light { left: 0; top: 58.333333%; width: 32.03125% }
+.light img { width: 300% }
+.fire { left: 2.03125%; top: 83.611111%; width: 4.375% }
+.fire img { width: 400% }
+.glow { left: 75.625%; top: 40.277778%; width: 14.6875%; opacity: .46 }
+.wisp { left: 71.5625%; top: 51.666667%; width: 5.625% }
+.wisp img { width: 2400% }
+.blink {
+  width: 3.75%;
+  aspect-ratio: 24 / 10;
+  opacity: 0;
+  background: url("bonecall_blink.png") 0 0 / 300% auto;
+}
+.blink:nth-child(3) { left: 89.53125%; top: 70.833333% }
+.blink:nth-child(4) { left: 81.875%; top: 81.944444%; background-position: 50% 0 }
+.blink:nth-child(5) { left: 86.875%; top: 85.277778%; background-position: 100% 0 }
+
+.post {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4em;
+  width: 187em;
+  height: 202em;
+  margin-top: 6em;
+  padding-top: 11em;
+  background: url("post.png") center top / 74em auto no-repeat;
+}
+.lamp {
+  position: absolute;
+  left: -38em;
+  top: 11em;
+  width: 86em;
+  height: 44em;
+  background: url("bracket.png") center / contain no-repeat;
+}
+.lamp i { position: absolute; left: -3em; top: 11em; width: 33em; overflow: hidden }
+.lamp img { width: 200% }
+.board {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  position: relative;
+  padding: 0 13em 1em 0;
+  min-height: max(25em, 44px);
+  white-space: nowrap;
+  text-shadow: 0 1em #230f0b, 1em 1em #230f0b;
+  text-decoration: none;
+  color: #fff4d2;
+}
+.board::before, .board::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  height: 25em;
+  margin: auto;
+  background: var(--board) center top / 100% 200% no-repeat;
+}
+.board::after { background-position: center bottom; opacity: 0 }
+.board:is(:hover, :focus-visible)::after { opacity: 1 }
+.board span, .board img { position: relative; z-index: 1 }
+.board span { font-size: 16em }
+.play { --board: url("play.png"); width: 187em; min-height: 40em; padding-right: 17em }
+.play::before, .play::after { height: 40em }
+.play span { font-size: 18.5em }
+.discord {
+  --board: url("discord.png");
+  width: 168em;
+  gap: 6em;
+  padding: 0 0 1em 12em;
+}
+.discord img { width: 20em }
+.post .discord { right: 8em }
+.game { --board: url("game.png"); width: 143em; left: 14em }
+.worlds { --board: url("planets.png"); width: 142em; right: 16em; padding: 0 0 1em 12em }
+.about { --board: url("studio.png"); width: 111em; left: 12em }
+
+/* The papers sit across the wall and the felt. The felt can grow with the text. */
+.table {
+  position: relative;
+  z-index: 1;
+  margin-top: -1.8vw;
+  display: grid;
+  grid-template-columns: 33% 34% 33%;
+  grid-template-rows: auto auto auto;
+  align-items: start;
+  justify-items: center;
+  background: #194733 url("cloth.png") center top / 100% auto repeat-y;
+  padding-bottom: 6vw;
+}
+.table::before {
+  content: "";
+  grid-area: 2 / 1 / 4 / -1;
+  place-self: stretch;
+  background: url("felt.png") center top / 100% auto no-repeat;
+}
+.table::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2.6vw;
+  width: 100%;
+  aspect-ratio: 640 / 57;
+  background: url("rock.png") center / 100% auto no-repeat;
+  pointer-events: none;
+}
+.room {
+  grid-area: 1 / 1 / 2 / -1;
+  width: 100%;
+  aspect-ratio: 640 / 216;
+  display: grid;
+  place-items: end center;
+  background: #121721 url("cabin.png") center bottom / cover;
+}
+.general { position: relative; width: 30% }
+.general img { width: 100% }
+.lids { position: absolute; inset: 0; opacity: 0 }
+.dice { grid-area: 2 / 2; width: 76%; margin: 2vw auto 1.3vw }
+.note {
+  position: relative;
+  width: 86%;
+  grid-area: 1 / 1 / 4 / 2;
+  margin-top: 11vw;
+  padding: 10% 7%;
+  color: #301f15;
+  border: 1px solid transparent;
+  border-image: url("note.png") 28 28 28 28 fill / clamp(22px, 2.2vw, 45px) / 0 round;
+  font-size: clamp(17px, 1.45vw, 28px);
+  line-height: 1.36;
+}
+.note img { width: 87%; margin: 0 auto 6% }
+.note h2 { margin-bottom: .24em; font-size: clamp(34px, 3.15vw, 66px) }
+.note strong { font-weight: inherit; color: #843315 }
+.squad { grid-column: 3; margin-top: 15vw }
+.squad img { width: 82% }
+.waves { grid-area: 3 / 2; padding-bottom: 1.6vw; text-shadow: 0 2px #092219 }
+.waves h2 { color: #ffda8c; margin-bottom: .32em }
+.waves p { max-width: 17em; margin: auto }
+
+/* Transparent torn edges let the next sky show through. */
+.fields { position: relative; isolation: isolate; overflow: hidden }
+figure { position: relative; width: 100%; margin-top: -5.78125vw }
+figure:first-child { margin-top: 0; z-index: 3 }
+figure:nth-child(2) { z-index: 2 }
+figure:nth-child(3) { z-index: 1 }
+.field { width: 100% }
+figcaption {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .28em;
+  font-size: 6.25vw;
+  top: 72%;
+  left: 24%;
+  transform: translate(-50%, -50%);
+  text-shadow: .06em .09em #140d19, 0 .09em #140d19, -.04em .04em #140d19, .04em -.04em #140d19;
+}
+figcaption h2 { font-size: 1em }
+figcaption img { width: 1.05em }
+figure:nth-child(even) figcaption { left: 76% }
+figure:nth-child(3) figcaption img { width: 1.32em }
+
+.night {
+  margin-top: -5.78125vw;
+  background: #080e19 url("lab_stars.png") center / cover;
+  padding: max(95px, 10vw) 6vw max(75px, 7vw);
+  color: #e8e5dc;
+  text-shadow: 0 2px #05080f;
+}
+.night h2 img { width: clamp(228px, 24vw, 456px); margin: 0 auto .65em }
+.night p { max-width: 28em; margin: .65em auto; text-wrap: balance }
+.email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #ffd688;
+  font: 400 1.55em/1 Jersey, sans-serif;
+}
+.email:hover { color: #fff7db }
+.links {
+  font-size: clamp(1.76px, .15vw, 2.75px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5em;
+  margin: 16em auto 0;
+}
+footer > * + * { margin-left: 1.2em }
+footer {
+  position: relative;
+  background: #090a0e;
+  padding: 16px 0 28px;
+  color: #bdc3cf;
+  font-size: clamp(17px, 1.2vw, 22px);
+}
+footer::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 99%;
+  width: 100%;
+  aspect-ratio: 640 / 33;
+  background: url("lip.png") center / 100% auto;
+  transform: scaleY(-1);
+}
+
+@media (max-aspect-ratio: 5/4) and (min-width: 700px) {
+  .camp { justify-content: space-evenly; padding: 18em 0 25em }
+  .brand { top: 10px; left: 18px }
+  .brand img { width: 96px }
+  .post { margin-top: 9em }
+  .line { font-size: 17em }
+}
+@media (max-aspect-ratio: 9/10) and (min-width: 700px) {
+  h1 img { width: 260em }
+  .line { font-size: 19em }
+}
+@media (max-width: 999px) {
+  .table {
+    grid-template-columns: repeat(2, 50%);
+    grid-template-rows: auto auto auto auto;
+    padding-bottom: 9vw;
+  }
+  .table::before { grid-area: 2 / 1 / -1 / -1 }
+  .room { aspect-ratio: 640 / 340 }
+  .general { width: 47.22% }
+  .dice { grid-area: 2 / 1 / 3 / -1; width: 42%; margin: 3vw auto }
+  .note {
+    grid-area: 3 / 1;
+    width: 88%;
+    margin: 0 0 0 4%;
+    padding: 8% 6%;
+    font-size: clamp(17px, 2.2vw, 21px);
+    border-image-width: 26px;
+  }
+  .squad { grid-column: 2; margin: 4vw 4% 0 0 }
+  .note h2 { font-size: 4.7vw }
+  .waves { grid-area: 4 / 1 / 5 / -1; margin: 3vw auto 0; font-size: 2.6vw }
+  .waves h2 { font-size: 5.8vw }
+  .waves p { max-width: 21em }
+}
+
+@media (max-width: 699px) {
+  .camp {
+    font-size: clamp(1.25px, 100vw / 255, 1.9px);
+    padding: 56px 0 73vw;
+  }
+  .brand { left: auto; top: 6px }
+  .brand img { width: 100px }
+  .valley { aspect-ratio: 384 / 410 }
+  .painting { aspect-ratio: 384 / 410 }
+  .valley::before { background-size: 166.666667% auto }
+  .embers, .skull { width: 166.666667% }
+  .line { font-size: 17.5em }
+  .post {
+    left: 8em;
+    height: auto;
+    background: none;
+    margin-top: 6em;
+  }
+  .post::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 12em;
+    width: 74em;
+    background: url("post-mobile.png") center top / 100% auto no-repeat;
+  }
+  .table { grid-template-columns: 100%; grid-template-rows: repeat(5, auto); margin-top: -3vw }
+  .room { aspect-ratio: 640 / 458 }
+  .general { width: 63.61% }
+  .dice { width: 61%; margin: 5vw auto }
+  .note {
+    width: min(86%, 406px);
+    font-size: clamp(17px, 4.65vw, 21px);
+    padding: min(8vw, 36px) min(6vw, 30px);
+    margin: 0 3vw 0 0;
+  }
+  .note h2 { font-size: 2.04em }
+  .squad { grid-area: 4 / 1; margin: 4vw 0 0 3vw }
+  .waves { grid-row: 5; margin: 7vw auto 4vw; font-size: clamp(18px, 4.8vw, 22px); width: 86% }
+  .waves h2 { font-size: 2.2em }
+  .waves p { max-width: 16em }
+  .table::after { left: -40%; right: auto; width: 140%; bottom: -3.64vw }
+  figure { width: 136%; margin: -7.8625vw 0 0 -22.5% }
+  figure:nth-child(even) { margin-left: -13.5% }
+  figcaption { font-size: 9vw; left: 33%; gap: .15em }
+  figure:nth-child(even) figcaption { left: 67% }
+  .night { margin-top: -7.8625vw }
+  .links { font-size: min(1.76px, 100vw / 208) }
+}
+@media (max-width: 359px) {
+  .post { left: 9em }
+  .lamp { left: -34em }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .board { transition: transform 110ms ease-out }
+  .board:hover { transform: translateX(2em) }
+  .discord:hover, .worlds:hover { transform: translateX(-2em) }
+  .board:active { transform: translateY(1em) }
+  .light img { animation: light 1.6s steps(1) infinite }
+  .fire img { animation: fire 1.8s steps(1) infinite }
+  .wisp img { animation: drift 4s steps(24) infinite }
+  .glow { animation: glow 6s ease-in-out infinite }
+  .lamp img { animation: lamp 1.7s steps(1) infinite }
+  .lids { animation: lids 6.7s steps(1) infinite }
+}
+@keyframes light {
+  0%, 25%, 62.5% { transform: translateX(0) }
+  12.5%, 50%, 75% { transform: translateX(-33.333333%) }
+  37.5%, 87.5% { transform: translateX(-66.666667%) }
+}
+@keyframes fire {
+  0%, 44.444% { transform: translateX(0) }
+  22.222%, 77.778% { transform: translateX(-75%) }
+  33.333% { transform: translateX(-25%) }
+  55.556%, 88.889% { transform: translateX(-50%) }
+}
+@keyframes drift { to { transform: translateX(-100%) } }
+@keyframes glow { 0%, 100% { opacity: 0 } 50% { opacity: .8 } }
+@keyframes lamp { 50% { transform: translateX(-50%) } }
+@keyframes lids { 0%, 64% { opacity: 0 } 62% { opacity: 1 } }
